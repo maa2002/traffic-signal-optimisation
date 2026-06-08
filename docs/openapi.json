@@ -1,0 +1,241 @@
+{
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "PredictionRequest": {
+        "description": "Incoming payload for a single traffic prediction request.\n\nAttributes:\n    station_id: PeMS detector station identifier.\n    speed: Current observed speed in km/h.\n    flow: Current observed flow in vehicles/5-min.\n    occupancy: Current road occupancy (0.0\u20131.0).\n    timestamp: Observation timestamp (ISO-8601).  Defaults to now.",
+        "properties": {
+          "flow": {
+            "description": "Flow veh/5-min",
+            "example": 120.0,
+            "minimum": 0.0,
+            "title": "Flow",
+            "type": "number"
+          },
+          "occupancy": {
+            "description": "Occupancy 0\u20131",
+            "example": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Occupancy",
+            "type": "number"
+          },
+          "speed": {
+            "description": "Speed km/h",
+            "example": 55.0,
+            "maximum": 150.0,
+            "minimum": 0.0,
+            "title": "Speed",
+            "type": "number"
+          },
+          "station_id": {
+            "description": "PeMS station ID",
+            "example": 717045,
+            "title": "Station Id",
+            "type": "integer"
+          },
+          "timestamp": {
+            "description": "Observation time (UTC)",
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station_id",
+          "speed",
+          "flow",
+          "occupancy"
+        ],
+        "title": "PredictionRequest",
+        "type": "object"
+      },
+      "PredictionResponse": {
+        "description": "Response payload containing the congestion prediction.\n\nAttributes:\n    station_id: Echo of the requested station.\n    predicted_flow: Predicted traffic flow 15 min ahead.\n    congestion_level: Categorical label \u2014 ``low``, ``medium``, or ``high``.\n    model_version: Identifier of the model used for inference.\n    model_source: Where the model was loaded from (``clearml`` / ``local``).\n    latency_ms: Server-side prediction latency in milliseconds.\n    timestamp: Time the prediction was generated (UTC).",
+        "properties": {
+          "congestion_level": {
+            "title": "Congestion Level",
+            "type": "string"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "model_source": {
+            "title": "Model Source",
+            "type": "string"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "predicted_flow": {
+            "title": "Predicted Flow",
+            "type": "number"
+          },
+          "station_id": {
+            "title": "Station Id",
+            "type": "integer"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station_id",
+          "predicted_flow",
+          "congestion_level",
+          "model_version",
+          "model_source",
+          "latency_ms",
+          "timestamp"
+        ],
+        "title": "PredictionResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "AI-driven urban traffic congestion prediction API",
+    "title": "tupletrouble-traffic",
+    "version": "0.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Return service health and loaded-model metadata.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health check"
+      }
+    },
+    "/metrics": {
+      "get": {
+        "description": "Return the loaded model's last-reported test-set metrics.",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Metrics Metrics Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Model performance metrics"
+      }
+    },
+    "/predict": {
+      "post": {
+        "description": "Return a traffic flow prediction 15 minutes ahead.",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Predict congestion"
+      }
+    }
+  }
+}

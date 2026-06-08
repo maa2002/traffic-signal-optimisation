@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: rgba(255, 255, 255, 0.02);
+  --color-surface-2: rgba(255, 255, 255, 0.04);
+  --color-surface-3: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-foreground: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-muted-2: #71717a;
+  --color-accent: #a3e635;
+  --color-accent-dim: #84cc16;
+  --color-accent-deep: #4d7c0f;
+  --color-info: #22d3ee;
+  --color-warning: #f59e0b;
+  --color-danger: #f87171;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Story mode (default) — lime accent */
+[data-mode="story"] {
+  --color-accent: #a3e635;
+  --color-accent-dim: #84cc16;
+  --color-accent-deep: #4d7c0f;
+  --accent-rgb: 163, 230, 53;
+  --bg-glow-1: rgba(163, 230, 53, 0.08);
+  --bg-glow-2: rgba(34, 211, 238, 0.04);
+}
+
+/* Tech mode — amber accent */
+[data-mode="tech"] {
+  --color-accent: #fbbf24;
+  --color-accent-dim: #f59e0b;
+  --color-accent-deep: #b45309;
+  --accent-rgb: 251, 191, 36;
+  --bg-glow-1: rgba(251, 191, 36, 0.07);
+  --bg-glow-2: rgba(99, 102, 241, 0.04);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-foreground);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--bg-glow-1), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, var(--bg-glow-2), transparent 50%),
+    var(--color-bg);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 600ms ease;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.3);
+  color: #fafafa;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.divider {
+  background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+  height: 1px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "ss01";
+}
+
+/* === Accent-themed utility overrides so existing lime-* classes follow mode === */
+[data-mode="tech"] .bg-lime-400 { background-color: #fbbf24 !important; }
+[data-mode="tech"] .bg-lime-300 { background-color: #fcd34d !important; }
+[data-mode="tech"] .hover\:bg-lime-300:hover { background-color: #fcd34d !important; }
+[data-mode="tech"] .text-lime-300 { color: #fcd34d !important; }
+[data-mode="tech"] .text-lime-200 { color: #fde68a !important; }
+[data-mode="tech"] .hover\:text-lime-300:hover { color: #fcd34d !important; }
+[data-mode="tech"] .hover\:text-lime-200:hover { color: #fde68a !important; }
+[data-mode="tech"] .group:hover .group-hover\:text-lime-300 { color: #fcd34d !important; }
+[data-mode="tech"] .from-lime-400 { --tw-gradient-from: #fbbf24 !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+[data-mode="tech"] .to-lime-600 { --tw-gradient-to: #b45309 !important; }
+[data-mode="tech"] .from-lime-200 { --tw-gradient-from: #fde68a !important; }
+[data-mode="tech"] .via-lime-300 { --tw-gradient-via: #fcd34d !important; }
+[data-mode="tech"] .from-lime-400\/\[0\.08\] { --tw-gradient-from: rgb(251 191 36 / 0.08) !important; }
+[data-mode="tech"] .from-lime-400\/\[0\.06\] { --tw-gradient-from: rgb(251 191 36 / 0.06) !important; }
+[data-mode="tech"] .from-lime-400\/\[0\.04\] { --tw-gradient-from: rgb(251 191 36 / 0.04) !important; }
+[data-mode="tech"] .to-lime-400\/\[0\.04\] { --tw-gradient-to: rgb(251 191 36 / 0.04) !important; }
+[data-mode="tech"] .border-lime-400\/30 { border-color: rgb(251 191 36 / 0.3) !important; }
+[data-mode="tech"] .border-lime-400\/20 { border-color: rgb(251 191 36 / 0.2) !important; }
+[data-mode="tech"] .border-lime-400\/40 { border-color: rgb(251 191 36 / 0.4) !important; }
+[data-mode="tech"] .hover\:border-lime-400\/30:hover { border-color: rgb(251 191 36 / 0.3) !important; }
+[data-mode="tech"] .hover\:border-lime-400\/40:hover { border-color: rgb(251 191 36 / 0.4) !important; }
+[data-mode="tech"] .hover\:border-lime-400\/20:hover { border-color: rgb(251 191 36 / 0.2) !important; }
+[data-mode="tech"] .bg-lime-400\/10 { background-color: rgb(251 191 36 / 0.1) !important; }
+[data-mode="tech"] .bg-lime-400\/5 { background-color: rgb(251 191 36 / 0.05) !important; }
+[data-mode="tech"] .focus\:border-lime-400\/40:focus { border-color: rgb(251 191 36 / 0.4) !important; }
+[data-mode="tech"] .focus\:ring-lime-400\/20:focus { --tw-ring-color: rgb(251 191 36 / 0.2) !important; }
+
+/* Inline glow shadows replaced via accent */
+[data-mode="tech"] .shadow-\[0_0_8px_var\(--color-accent\)\] { box-shadow: 0 0 8px #fbbf24 !important; }
+[data-mode="tech"] .shadow-\[0_0_30px_rgba\(163\,230\,53\,0\.25\)\] { box-shadow: 0 0 30px rgba(251, 191, 36, 0.28) !important; }
+[data-mode="tech"] .shadow-\[0_0_40px_rgba\(163\,230\,53\,0\.45\)\] { box-shadow: 0 0 40px rgba(251, 191, 36, 0.48) !important; }
+[data-mode="tech"] .hover\:shadow-\[0_0_40px_rgba\(163\,230\,53\,0\.45\)\]:hover { box-shadow: 0 0 40px rgba(251, 191, 36, 0.48) !important; }
+[data-mode="tech"] .shadow-\[0_0_60px_rgba\(163\,230\,53\,0\.08\)_inset\] { box-shadow: inset 0 0 60px rgba(251, 191, 36, 0.08) !important; }
+
+/* fill="#a3e635" inline overrides via custom attr selector wouldn't catch SVG colors;
+   tech-mode SVG accent on hero / vehicles is handled via the `text-accent` CSS var
+   wherever practical. */
+.fill-accent { fill: var(--color-accent); }
+.stroke-accent { stroke: var(--color-accent); }
+
+.bg-accent { background-color: var(--color-accent); }
+.text-accent { color: var(--color-accent); }
+.border-accent { border-color: var(--color-accent); }

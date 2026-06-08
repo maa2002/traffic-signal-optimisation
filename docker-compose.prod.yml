@@ -1,0 +1,70 @@
+# Production deployment for tupletrouble-traffic API (Sprint 3 — TT-57).
+#
+# Usage:
+#   cp .env.example .env   # then fill in ClearML creds, MODEL_REGISTRY_URI, LOG_LEVEL
+#   docker compose -f docker-compose.prod.yml up -d
+#   docker compose -f docker-compose.prod.yml ps
+#   docker compose -f docker-compose.prod.yml logs -f api
+#
+# Override on the command line:
+#   API_PORT=9000 LOG_LEVEL=INFO docker compose -f docker-compose.prod.yml up -d
+#
+# Env var defaults (all overridable via shell or .env):
+#   API_PORT=8000                      host port published from the api container
+#   MODEL_REGISTRY_URI=clearml://      where serving fetches the model bundle from
+#   CLEARML_API_HOST/WEB_HOST/FILES_HOST
+#   CLEARML_API_ACCESS_KEY / CLEARML_API_SECRET_KEY
+#   LOG_LEVEL=INFO                     loguru level for the serving process
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: tupletrouble-traffic-api:latest
+    container_name: tt-api-prod
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      MODEL_PATH: /app/models
+      MODEL_REGISTRY_URI: ${MODEL_REGISTRY_URI:-clearml://}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CLEARML_API_HOST: ${CLEARML_API_HOST:-}
+      CLEARML_WEB_HOST: ${CLEARML_WEB_HOST:-}
+      CLEARML_FILES_HOST: ${CLEARML_FILES_HOST:-}
+      CLEARML_API_ACCESS_KEY: ${CLEARML_API_ACCESS_KEY:-}
+      CLEARML_API_SECRET_KEY: ${CLEARML_API_SECRET_KEY:-}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2g
+        reservations:
+          cpus: "0.5"
+          memory: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  models:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${MODELS_HOST_PATH:-./models}

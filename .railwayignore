@@ -1,0 +1,40 @@
+.venv/
+.git/
+.github/workflows/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Frontend
+web/node_modules/
+web/.next/
+web/install.log
+web/out/
+
+# Data + reports + model artefacts
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*.dvc
+mlruns/
+mlartifacts/
+reports/simulation/
+
+# Simulation generated outputs
+simulation/runs/
+
+# Local docs / scratch
+submission/
+notebooks/
+.claude/
+.vscode/
+.idea/
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db

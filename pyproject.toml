@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tupletrouble-traffic"
+version = "0.3.0"
+description = "AI-driven urban traffic congestion prediction & signal optimisation"
+authors = [
+    { name = "Marinto Richee James" },
+    { name = "Muhammad Aamir" },
+    { name = "Rithviknath Gali" },
+]
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "loguru>=0.7",
+]
+
+# Split for Docker image size: .[api] is the serving runtime (~500MB target),
+# .[ml] adds training deps (torch/clearml/evidently), .[dev] = everything + test tools.
+# Fresh-clone contract: `pip install -e .[dev]` must provide train + serve + test.
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "xgboost>=2.0",
+    # WebSocket client for the /ws/sim smoke test (TT-75). Transitive via
+    # uvicorn[standard] but pinned here so scripts/ws_smoke.py has a contract.
+    "websockets>=12.0",
+]
+ml = [
+    "torch>=2.2",
+    "clearml>=1.14",
+    "evidently>=0.4",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+]
+dashboard = [
+    "streamlit>=1.30",
+    "plotly>=5.18",
+    "requests>=2.31",
+]
+loadtest = [
+    "locust>=2.20",
+]
+simulation = [
+    "eclipse-sumo>=1.26",
+    "traci>=1.26",
+    "libsumo>=1.26",
+    "sumolib>=1.26",
+    "requests>=2.31",
+]
+dev = [
+    "tupletrouble-traffic[api,ml,dashboard,loadtest,simulation]",
+    "pytest>=8.1",
+    "pytest-cov>=5.0",
+    "httpx>=0.27",
+    "ruff>=0.4",
+    "pre-commit>=3.7",
+    "ipykernel>=6.29",
+    "jupyter>=1.0",
+    "dvc>=3.49",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "simulation*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

@@ -1,0 +1,81 @@
+# syntax=docker/dockerfile:1.7
+# Multi-stage build for tupletrouble-traffic FastAPI service.
+# Installs .[api,simulation] so /ws/sim can run SUMO + TraCI in addition to /predict.
+
+# Pin the Debian release. `python:3.11-slim` floats to the latest Debian
+# point release; locking to bookworm stops the OS layer drifting between
+# builds. (Python patch is still 3.11.x — track upstream security updates
+# rather than pinning, but bump deliberately for CVE-relevant rolls.)
+ARG PYTHON_VERSION=3.11
+ARG DEBIAN_RELEASE=bookworm
+
+# ─── Stage 1: builder ─────────────────────────────────────────────────────────
+FROM python:${PYTHON_VERSION}-slim-${DEBIAN_RELEASE} AS builder
+
+ENV PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /build
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY simulation ./simulation
+
+RUN pip install --upgrade pip \
+ && pip wheel --wheel-dir /wheels ".[api,simulation]"
+
+# ─── Stage 2: runtime ─────────────────────────────────────────────────────────
+FROM python:${PYTHON_VERSION}-slim-${DEBIAN_RELEASE} AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    API_HOST=0.0.0.0 \
+    API_PORT=8000 \
+    MODEL_PATH=/app/models \
+    CLEARML_API_HOST="" \
+    CLEARML_WEB_HOST="" \
+    CLEARML_FILES_HOST="" \
+    CLEARML_API_ACCESS_KEY="" \
+    CLEARML_API_SECRET_KEY=""
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl libxerces-c-dev libproj-dev libgdal-dev libfox-1.6-0 \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --system --gid 1001 app \
+ && useradd  --system --uid 1001 --gid app --home /app --shell /usr/sbin/nologin app
+
+WORKDIR /app
+
+COPY --from=builder /wheels /wheels
+RUN pip install --no-index --find-links=/wheels "tupletrouble-traffic[api,simulation]" \
+ && rm -rf /wheels \
+ && find /usr/local/lib/python3.11/site-packages \
+        \( -name '__pycache__' -o -name 'tests' -o -name 'test' \) \
+        -type d -prune -exec rm -rf {} + \
+ && find /usr/local/lib/python3.11/site-packages \
+        \( -name '*.pyc' -o -name '*.pyo' \) -delete
+
+COPY --chown=app:app src ./src
+COPY --chown=app:app simulation ./simulation
+# Bake the trained XGBoost booster into the image so /predict works without
+# ClearML credentials (self-contained Railway deploy). Path matches MODEL_PATH.
+# Sourced from docker/ because models/ is .gitignored and Railway's CLI honours
+# .gitignore when building the upload tarball.
+COPY --chown=app:app docker/baseline_model.ubj ./models/xgboost_baseline.ubj
+
+USER app
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD curl -fsS "http://localhost:${PORT:-${API_PORT}}/health" || exit 1
+
+# Railway sets PORT — prefer it if present, else fall back to API_PORT.
+CMD ["sh", "-c", "uvicorn src.serving.app:app --host 0.0.0.0 --port ${PORT:-${API_PORT}} --ws websockets-sansio"]

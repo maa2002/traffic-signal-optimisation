@@ -1,0 +1,6 @@
+node_modules/
+.next/
+out/
+install.log
+.git/
+public/reports/

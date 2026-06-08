@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+.installed.cfg
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# Type checkers
+.mypy_cache/
+.pytype/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Data (large files tracked by DVC)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model artefacts
+models/*
+!models/.gitkeep
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# MLflow
+mlruns/
+mlruns.db
+mlartifacts/
+
+# DVC
+*.dvc
+.dvc/cache
+.dvc/tmp
+
+# Reports
+reports/*
+!reports/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Secrets / local scripts
+commit-as.sh
+clearml.conf
+
+# Generated sample data (re-create with scripts/generate_sample_data.py)
+data/raw/pems_d7_sample.csv
+
+# Claude Code memory
+.claude/
+
+# MCP server config (local only)
+.mcp.json
+
+# Canvas / Confluence submission artefacts (kept off-repo by team policy)
+submission/
+scripts/build_submission_artefacts.py
+
+# SUMO scenarios + comparison outputs are regenerated on demand
+simulation/runs/
+reports/simulation/
