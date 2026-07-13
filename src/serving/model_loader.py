@@ -10,6 +10,7 @@ or the artifact isn't yet registered (CI, fresh checkouts).
 
 Sprint 2 — TT-35.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -7,6 +7,7 @@ recurrent networks, with matching targets offset by
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -50,9 +51,7 @@ def make_sliding_windows(
     if targets.ndim != 1:
         raise ValueError(f"targets must be 1-D (T,); got shape {targets.shape}")
     if len(features) != len(targets):
-        raise ValueError(
-            f"features and targets length mismatch: {len(features)} vs {len(targets)}"
-        )
+        raise ValueError(f"features and targets length mismatch: {len(features)} vs {len(targets)}")
     if sequence_length < 1 or horizon < 1:
         raise ValueError("sequence_length and horizon must both be ≥ 1")
 
@@ -60,8 +59,7 @@ def make_sliding_windows(
     n_samples = n - sequence_length - horizon + 1
     if n_samples < 1:
         raise ValueError(
-            f"Not enough rows ({n}) to build a window "
-            f"(need ≥ {sequence_length + horizon})"
+            f"Not enough rows ({n}) to build a window (need ≥ {sequence_length + horizon})"
         )
 
     n_features = features.shape[1]
@@ -152,9 +150,11 @@ def dataframe_to_sequences(
     if target_column not in df.columns:
         raise KeyError(f"target_column '{target_column}' not in DataFrame")
 
-    feats = feature_columns if feature_columns is not None else [
-        c for c in df.columns if c != target_column
-    ]
+    feats = (
+        feature_columns
+        if feature_columns is not None
+        else [c for c in df.columns if c != target_column]
+    )
 
     x_raw = df[feats].to_numpy(dtype=np.float32)
     y_raw = df[target_column].to_numpy(dtype=np.float32)

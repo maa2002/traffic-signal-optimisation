@@ -4,6 +4,7 @@ Uses small synthetic DataFrames so tests run without real PeMS data.
 
 Sprint 1 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np

@@ -13,6 +13,7 @@ between training and serving.
 Sprint 2 — TT-35.  Documented limitation; Sprint 3 replaces the buffer
 with a real rolling window fed by production request logs.
 """
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -52,9 +53,7 @@ def build_feature_row(
         A single-row ``pandas.DataFrame`` ready for ``booster.predict``.
     """
     end = pd.Timestamp(timestamp)
-    idx = pd.date_range(
-        end=end, periods=_BUFFER_ROWS, freq=f"{_INTERVAL_MINUTES}min"
-    )
+    idx = pd.date_range(end=end, periods=_BUFFER_ROWS, freq=f"{_INTERVAL_MINUTES}min")
     buffer = pd.DataFrame(
         {
             "speed": [float(speed)] * _BUFFER_ROWS,

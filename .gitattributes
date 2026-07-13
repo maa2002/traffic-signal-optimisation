@@ -1,0 +1,19 @@
+* text=auto
+
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+Makefile text eol=lf
+.gitignore text eol=lf
+.dockerignore text eol=lf
+.railwayignore text eol=lf
+.env.example text eol=lf
+
+*.png binary
+*.ico binary
+*.ubj binary

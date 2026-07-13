@@ -9,6 +9,7 @@ Invoked via ``python -m src.training.train_lstm``.
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import sys

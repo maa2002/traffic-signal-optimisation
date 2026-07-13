@@ -8,6 +8,7 @@ via ``override_model_bundle`` so tests don't hit ClearML in CI. A separate
 test class exercises the degraded path (no model loaded) to confirm the
 /predict 503 and /health degraded signal.
 """
+
 from __future__ import annotations
 
 import time
@@ -56,7 +57,9 @@ def _fake_bundle() -> ModelBundle:
     y = engineered[TARGET_COLUMN]
 
     dtrain = xgb.DMatrix(x.to_numpy(), label=y.to_numpy(), feature_names=list(x.columns))
-    booster = xgb.train({"objective": "reg:squarederror", "verbosity": 0}, dtrain, num_boost_round=5)
+    booster = xgb.train(
+        {"objective": "reg:squarederror", "verbosity": 0}, dtrain, num_boost_round=5
+    )
     return ModelBundle(
         booster=booster,
         version="test1234",
@@ -153,9 +156,7 @@ class TestPredictEndpoint:
         # Server-side latency should be even tighter
         assert response.json()["latency_ms"] < 500.0
 
-    def test_includes_latency_and_source_metadata(
-        self, client_with_model: TestClient
-    ) -> None:
+    def test_includes_latency_and_source_metadata(self, client_with_model: TestClient) -> None:
         payload = response_ok(client_with_model.post("/predict", json=VALID_PAYLOAD))
         assert "latency_ms" in payload
         assert "model_source" in payload
@@ -203,9 +204,7 @@ class TestMetricsEndpoint:
         assert payload["r2"] == fake_bundle.metrics["r2"]
         assert payload["model_version"] == fake_bundle.version
 
-    def test_none_values_when_model_unavailable(
-        self, client_without_model: TestClient
-    ) -> None:
+    def test_none_values_when_model_unavailable(self, client_without_model: TestClient) -> None:
         payload = response_ok(client_without_model.get("/metrics"))
         assert payload["mae"] is None
         assert payload["rmse"] is None

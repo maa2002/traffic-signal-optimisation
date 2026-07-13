@@ -29,8 +29,8 @@ export function SmartLights() {
           }
           subtitle={
             isTech
-              ? "All six adaptive-signal policies are pure-Python and share the SignalPolicy Protocol from simulation/control/policies/. The TraCI loop calls policy.decide(...) every DECISION_INTERVAL_S=60 seconds and translates the PolicyDecision into setPhase / setPhaseDuration."
-              : "Two SUMO simulations run in lockstep against identical demand. Left: fixed-time signal plan. Right: the adaptive controller fed by the production XGBoost model. Real microsimulation, real signal-control loop, rendered live in WebGL via deck.gl."
+              ? "Six controller modes—fixed, a naive prediction heuristic, and four policy classes—share the SignalPolicy Protocol. The TraCI loop calls policy.decide(...) every 60 seconds and translates each decision into SUMO phase control."
+              : "Two SUMO simulations run in lockstep against identical synthetic demand. Left: fixed-time signal plan. Right: the selected controller, which may be queue-driven or prediction-aware. The live state is rendered in WebGL via deck.gl."
           }
         />
 
@@ -63,13 +63,13 @@ function StoryFooter() {
         <div>
           <div className="text-xs uppercase tracking-[0.18em] text-zinc-500">Stack</div>
           <div className="mt-1 text-lg text-zinc-200">
-            SUMO microsim → TraCI → FastAPI <code className="font-mono text-lime-300">/predict</code> → deck.gl
+            SUMO microsim → TraCI → optional FastAPI <code className="font-mono text-lime-300">/predict</code> → deck.gl
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Pill tone="info" dot>SUMO microsim</Pill>
           <Pill tone="accent" dot>TraCI control</Pill>
-          <Pill tone="neutral">XGBoost @ 7b33898e</Pill>
+          <Pill tone="neutral">XGBoost optional by policy</Pill>
         </div>
       </motion.div>
     </>
@@ -94,9 +94,9 @@ const POLICIES = [
   {
     name: "MaxPressurePolicy",
     tag: "smart",
-    one: "Varaiya 2013 — switch to phase with maximum (in − out) queue pressure.",
+    one: "Varaiya 2013 — queue-only pressure by default; predictions can be blended explicitly.",
     rule: "argmax_p Σ (q_in[lane] − q_out[lane]) where lane ∈ phase_p",
-    args: "alpha=0.5, min_green_s=6, switch_seconds=8",
+    args: "alpha=0.0, min_green_s=15, switch_seconds=8",
   },
   {
     name: "ProportionalPolicy",
@@ -110,7 +110,7 @@ const POLICIES = [
     tag: "smart",
     one: "Blends current queue with prediction-horizon demand.",
     rule: "pressure = α · queue_now + (1 − α) · pred_demand",
-    args: "alpha=0.4, min_green_s=6, prediction_floor=5.0",
+    args: "alpha=0.7, min_green_s=15, prediction_floor=5.0",
   },
   {
     name: "SOTLPolicy",

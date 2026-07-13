@@ -37,6 +37,7 @@ keys, ``angle`` for vehicle heading, and a single ``queue_total`` field.
 We translate to the front-end contract here so the upstream generator
 stays untouched.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -110,6 +111,7 @@ def _phase_elapsed(prev_phase: int, new_phase: int, prev_elapsed: float, dt: flo
 
 async def _next_state(it: Iterator[dict[str, Any]]) -> dict[str, Any] | None:
     """Pull one step off the synchronous generator without blocking the loop."""
+
     def _take() -> dict[str, Any] | None:
         try:
             return next(it)
@@ -232,8 +234,8 @@ async def stream_paired_sim(
             # scores. Without the non-linearity this metric was algebraically
             # identical to queue_reduction_pct, defeating its purpose.
             effective_dt = dt if dt > 0 else 1.0
-            cum_baseline_delay += (baseline_queue ** 2) * _DELAY_PROXY_WEIGHT_S * effective_dt
-            cum_smart_delay += (smart_queue ** 2) * _DELAY_PROXY_WEIGHT_S * effective_dt
+            cum_baseline_delay += (baseline_queue**2) * _DELAY_PROXY_WEIGHT_S * effective_dt
+            cum_smart_delay += (smart_queue**2) * _DELAY_PROXY_WEIGHT_S * effective_dt
 
             decisions = int(state.get("decisions", 0))
             # Heuristic: every fresh decision on the smart side that coincides

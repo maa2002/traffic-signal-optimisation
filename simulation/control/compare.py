@@ -241,9 +241,7 @@ def _delta_pct(baseline: dict[str, Any], other: dict[str, Any]) -> dict[str, flo
     return delta
 
 
-def _improvement_dict(
-    baseline: dict[str, float], other: dict[str, float]
-) -> dict[str, float]:
+def _improvement_dict(baseline: dict[str, float], other: dict[str, float]) -> dict[str, float]:
     return {
         "mean_queue": _improvement_pct(
             baseline.get("mean_queue", 0.0),
@@ -299,9 +297,7 @@ def compare(
     for policy in policies:
         logger.info("compare(): running policy '{}'", policy)
         csv_path = out_dir / f"{policy}_metrics.csv"
-        summaries[policy] = _run_one_policy(
-            policy, cfg=sumocfg, out_csv=csv_path, api_url=api_url
-        )
+        summaries[policy] = _run_one_policy(policy, cfg=sumocfg, out_csv=csv_path, api_url=api_url)
         csvs[policy] = csv_path
 
     # 4-way figure (saved twice — once under figures/, once at top level for

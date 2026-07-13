@@ -54,14 +54,14 @@ export function Hero() {
             )}
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400 sm:text-xl">
               {isTech
-                ? "21 Jira stories, 3 sprints, 118 tests. PeMS ingestion → XGBoost + LSTM training → FastAPI service → SUMO TraCI control loop → custom Next.js front end. Every commit traceable to a ticket."
-                : "An end-to-end ML system that forecasts urban traffic congestion 15 minutes ahead, then uses those predictions to drive adaptive traffic signal control on a SUMO microsimulation."}
+                ? "36 Jira tickets across 3 sprints, with 139 tests passing. PeMS ingestion → XGBoost + LSTM training → FastAPI service → SUMO TraCI control loop → custom Next.js front end. Ticket references preserve the sprint history."
+                : "An end-to-end ML system that forecasts urban traffic congestion 15 minutes ahead, then evaluates queue- and prediction-aware signal-control policies in a SUMO microsimulation."}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <AccentButton href="#demo">{isTech ? "Jump to policy library" : "See the live demo"}</AccentButton>
               <AccentButton
-                href={isTech ? "https://tupletrouble.atlassian.net" : "https://github.com/Marinto-Richee/tupletrouble-traffic"}
+                href={isTech ? "https://tupletrouble.atlassian.net" : "https://github.com/maa2002/traffic-signal-optimisation"}
                 variant="ghost"
               >
                 {isTech ? "Jira board" : "View on GitHub"}
@@ -71,14 +71,14 @@ export function Hero() {
             <div className="mt-12 grid max-w-md grid-cols-3 gap-6 text-zinc-300">
               {isTech ? (
                 <>
-                  <Stat label="Tickets" value="21" />
-                  <Stat label="Tests" value="118" />
+                  <Stat label="Tickets" value="36" />
+                  <Stat label="Passing" value="139" />
                   <Stat label="PRs" value="13" />
                 </>
               ) : (
                 <>
-                  <Stat label="MAE" value="29.17" />
-                  <Stat label="Tests" value="118" />
+                  <Stat label="Synthetic MAE" value="29.17" />
+                  <Stat label="Passing" value="139" />
                   <Stat label="Latency" value="3.48" suffix="ms" />
                 </>
               )}

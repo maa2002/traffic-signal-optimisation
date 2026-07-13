@@ -13,6 +13,7 @@ Usage:
     PEMS_USERNAME=... PEMS_PASSWORD=... \\
     python scripts/download_pems_d7.py --station 717822 --months 2024-01,2024-02,2024-03
 """
+
 from __future__ import annotations
 
 import argparse
@@ -35,9 +36,18 @@ INDEX_URL = (
 DOWNLOAD_URL = f"{PEMS_BASE}/?download={{file_id}}&dnode=Clearinghouse"
 
 STATION_5MIN_COLS: tuple[str, ...] = (
-    "timestamp", "station_id", "district", "freeway", "direction",
-    "lane_type", "station_length", "samples", "pct_observed",
-    "flow", "occupancy", "speed",
+    "timestamp",
+    "station_id",
+    "district",
+    "freeway",
+    "direction",
+    "lane_type",
+    "station_length",
+    "samples",
+    "pct_observed",
+    "flow",
+    "occupancy",
+    "speed",
 )
 
 
@@ -162,14 +172,20 @@ def download_range(
     if not dfs:
         raise RuntimeError("No rows retained — check station_ids")
 
-    merged = pd.concat(dfs, ignore_index=True).sort_values(
-        ["station_id", "timestamp"]
-    ).reset_index(drop=True)
+    merged = (
+        pd.concat(dfs, ignore_index=True)
+        .sort_values(["station_id", "timestamp"])
+        .reset_index(drop=True)
+    )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     merged.to_parquet(output_path, index=False)
-    logger.info("Wrote {} rows ({} unique timestamps) -> {}",
-                len(merged), merged["timestamp"].nunique(), output_path)
+    logger.info(
+        "Wrote {} rows ({} unique timestamps) -> {}",
+        len(merged),
+        merged["timestamp"].nunique(),
+        output_path,
+    )
     return merged
 
 
@@ -183,13 +199,23 @@ def _parse_months(arg: str) -> list[tuple[int, int]]:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--station", type=int, action="append", required=True,
-                   help="Station id to retain (can pass multiple times)")
-    p.add_argument("--months", required=True,
-                   help="Comma-separated YYYY-MM list, e.g. 2024-01,2024-02,2024-03")
+    p.add_argument(
+        "--station",
+        type=int,
+        action="append",
+        required=True,
+        help="Station id to retain (can pass multiple times)",
+    )
+    p.add_argument(
+        "--months", required=True, help="Comma-separated YYYY-MM list, e.g. 2024-01,2024-02,2024-03"
+    )
     p.add_argument("--district", type=int, default=7)
-    p.add_argument("--out", type=str, default=None,
-                   help="Output parquet path (default: data/raw/pems_d{D}_station_5min_{START}_{END}.parquet)")
+    p.add_argument(
+        "--out",
+        type=str,
+        default=None,
+        help="Output parquet path (default: data/raw/pems_d{D}_station_5min_{START}_{END}.parquet)",
+    )
     args = p.parse_args()
 
     username = os.environ.get("PEMS_USERNAME")

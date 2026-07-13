@@ -4,6 +4,7 @@ Uses tiny random tensors; these tests run in a few seconds on CPU.
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -40,7 +41,9 @@ class TestLSTMTrafficModel:
         pred = model(x)
         loss = ((pred - y) ** 2).mean()
         loss.backward()
-        has_grad = any(p.grad is not None and p.grad.abs().sum().item() > 0 for p in model.parameters())
+        has_grad = any(
+            p.grad is not None and p.grad.abs().sum().item() > 0 for p in model.parameters()
+        )
         assert has_grad
 
     def test_multilayer_dropout_applied(self) -> None:
@@ -55,8 +58,12 @@ class TestTrainLSTM:
         x, y = _fake_data(n=128, seq_len=6, n_features=4)
         model = LSTMTrafficModel(input_size=4, hidden_size=16, num_layers=1, dropout=0.0)
         history = train_lstm(
-            model, x, y,
-            epochs=5, batch_size=16, learning_rate=1e-2,
+            model,
+            x,
+            y,
+            epochs=5,
+            batch_size=16,
+            learning_rate=1e-2,
             device=torch.device("cpu"),
         )
         assert len(history["train_losses"]) == 5
@@ -66,9 +73,14 @@ class TestTrainLSTM:
         x, y = _fake_data(n=64, seq_len=4, n_features=3)
         model = LSTMTrafficModel(input_size=3, hidden_size=8, num_layers=1, dropout=0.0)
         history = train_lstm(
-            model, x[:48], y[:48],
-            x_val=x[48:], y_val=y[48:],
-            epochs=2, batch_size=8, learning_rate=1e-2,
+            model,
+            x[:48],
+            y[:48],
+            x_val=x[48:],
+            y_val=y[48:],
+            epochs=2,
+            batch_size=8,
+            learning_rate=1e-2,
             device=torch.device("cpu"),
         )
         assert len(history["val_losses"]) == 2
@@ -79,8 +91,9 @@ class TestEvaluateLSTM:
     def test_metrics_keys(self) -> None:
         x, y = _fake_data(n=64, seq_len=4, n_features=3)
         model = LSTMTrafficModel(input_size=3, hidden_size=8, num_layers=1, dropout=0.0)
-        train_lstm(model, x, y, epochs=2, batch_size=16, learning_rate=1e-2,
-                   device=torch.device("cpu"))
+        train_lstm(
+            model, x, y, epochs=2, batch_size=16, learning_rate=1e-2, device=torch.device("cpu")
+        )
         metrics = evaluate_lstm(model, x, y, device=torch.device("cpu"))
         assert set(metrics.keys()) == {"mae", "rmse", "r2"}
         assert metrics["mae"] >= 0

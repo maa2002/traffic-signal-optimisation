@@ -5,6 +5,7 @@ Wraps xgboost.XGBRegressor with a consistent train/evaluate interface.
 
 Sprint 1 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np

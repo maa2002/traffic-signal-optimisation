@@ -27,7 +27,7 @@ import plotly.graph_objects as go
 
 # ── Colour palette ──────────────────────────────────────────────────────────
 
-_GRASS = "#0e1117"            # page background (matches streamlit dark theme)
+_GRASS = "#0e1117"  # page background (matches streamlit dark theme)
 _ASPHALT = "#1c1c1c"
 _INTERSECTION = "#161616"
 _LANE_LINE = "#f5f5f5"
@@ -66,11 +66,11 @@ _SPEED_MAX_MPS = 14.0  # SUMO default car maxSpeed in scenario.py is 13.9 m/s.
 
 # Geometry constants (SUMO metres). Tuned for the 1x1 scenario in
 # ``simulation.scenario`` with 200 m attach-length stubs.
-_HALF_ROAD = 8.0          # half-width of each two-lane corridor
-_HALF_INTER = 12.0        # half-side of central intersection box
-_STOP_LINE_WIDTH = 1.6    # thickness of the white stop bar
-_CROSSWALK_STRIPES = 6    # short white bars on each pedestrian crossing
-_CROSSWALK_DEPTH = 4.0    # how far the crosswalk extends into the road
+_HALF_ROAD = 8.0  # half-width of each two-lane corridor
+_HALF_INTER = 12.0  # half-side of central intersection box
+_STOP_LINE_WIDTH = 1.6  # thickness of the white stop bar
+_CROSSWALK_STRIPES = 6  # short white bars on each pedestrian crossing
+_CROSSWALK_DEPTH = 4.0  # how far the crosswalk extends into the road
 
 
 def _active_bulb(char: str) -> str | None:
@@ -564,9 +564,7 @@ def interpolate_vehicles(
         # Shortest-arc heading interpolation in degrees.
         dh = ((c.get("angle", 0.0) - p.get("angle", 0.0) + 540.0) % 360.0) - 180.0
         angle = (p.get("angle", 0.0) + dh * alpha) % 360.0
-        out.append(
-            {"id": vid, "x": x, "y": y, "speed": speed, "angle": angle}
-        )
+        out.append({"id": vid, "x": x, "y": y, "speed": speed, "angle": angle})
     # Vehicles that have disappeared by ``curr`` — drop them; vehicles that
     # appear only in ``prev`` are similarly dropped (they're gone now).
     return out

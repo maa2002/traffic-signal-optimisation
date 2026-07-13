@@ -13,6 +13,7 @@ Run after launching the API:
     .venv/Scripts/python.exe -m uvicorn src.serving.app:app \\
         --host 127.0.0.1 --port 8000 --log-level info
 """
+
 from __future__ import annotations
 
 import argparse

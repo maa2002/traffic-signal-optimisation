@@ -49,9 +49,7 @@ def scenario(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 @pytest.mark.parametrize("policy", TESTABLE_POLICIES)
-def test_policy_runs_and_writes_csv(
-    policy: str, scenario: Path, tmp_path: Path
-) -> None:
+def test_policy_runs_and_writes_csv(policy: str, scenario: Path, tmp_path: Path) -> None:
     """``fixed`` and ``naive`` must both run end-to-end on a 60s scenario."""
     out_csv = tmp_path / f"{policy}_metrics.csv"
 
@@ -59,9 +57,7 @@ def test_policy_runs_and_writes_csv(
         summary = run_baseline(scenario, out_csv)
     else:
         # api_url unreachable is fine — the loop falls back gracefully.
-        summary = run_predict_driven(
-            scenario, out_csv, api_url="http://127.0.0.1:1", policy=policy
-        )
+        summary = run_predict_driven(scenario, out_csv, api_url="http://127.0.0.1:1", policy=policy)
 
     assert out_csv.exists(), "metrics CSV must be written"
 

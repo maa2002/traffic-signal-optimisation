@@ -5,6 +5,7 @@ for traffic flow prediction.
 
 Sprint 1 implementation.
 """
+
 from __future__ import annotations
 
 import pandas as pd
@@ -44,9 +45,7 @@ def add_temporal_features(df: pd.DataFrame) -> pd.DataFrame:
         | ((idx.hour >= evening_start) & (idx.hour < evening_end))
     ).astype(int)
 
-    logger.debug(
-        "Added temporal features: hour, day_of_week, month, is_weekend, is_rush_hour"
-    )
+    logger.debug("Added temporal features: hour, day_of_week, month, is_weekend, is_rush_hour")
     return df
 
 

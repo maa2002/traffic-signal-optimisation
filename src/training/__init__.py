@@ -1,1 +1,1 @@
-"""Training orchestration and MLflow experiment tracking."""
+"""Training orchestration and ClearML experiment tracking."""

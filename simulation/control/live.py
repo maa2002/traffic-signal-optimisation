@@ -144,9 +144,7 @@ def _dedup_lanes(lanes: list[str]) -> list[str]:
     return out
 
 
-def _approach_stop_positions(
-    conn: _Conn, tls_id: str
-) -> dict[str, tuple[float, float]]:
+def _approach_stop_positions(conn: _Conn, tls_id: str) -> dict[str, tuple[float, float]]:
     """For each controlled lane, return the (x, y) of the lane's downstream end.
 
     The downstream end of an incoming lane is the stop line — the natural
@@ -438,9 +436,7 @@ def iter_paired(
     the iterator without leaking SUMO processes.
     """
     out_dir = _scenario_dir(seed, rush_hour, duration_s)
-    paths = build_scenario(
-        out_dir, seed=seed, duration_s=duration_s, rush_hour=rush_hour
-    )
+    paths = build_scenario(out_dir, seed=seed, duration_s=duration_s, rush_hour=rush_hour)
     cfg_path = paths["cfg"]
 
     sumo_bin = sumolib.checkBinary("sumo")  # headless — explicitly not sumo-gui
@@ -486,8 +482,12 @@ def iter_paired(
         # offset before emitting frames.
         left_origin = left.junction_position(left_id)
         right_origin = right.junction_position(right_id)
-        left_stops = {d: (x - left_origin[0], y - left_origin[1]) for d, (x, y) in left_stops.items()}
-        right_stops = {d: (x - right_origin[0], y - right_origin[1]) for d, (x, y) in right_stops.items()}
+        left_stops = {
+            d: (x - left_origin[0], y - left_origin[1]) for d, (x, y) in left_stops.items()
+        }
+        right_stops = {
+            d: (x - right_origin[0], y - right_origin[1]) for d, (x, y) in right_stops.items()
+        }
 
         # Warm up both sims so the first frame the user sees already has
         # vehicles populating the approaches and a queue at the red signal.
@@ -559,9 +559,7 @@ def iter_paired(
                         flows = _approach_flows(right, right_lanes_by_dir)
                         predictions: dict[str, float] = {}
                         if api_available and policy_uses_predictions:
-                            predictions = _predict_per_approach(
-                                api_url, right, right_lanes_by_dir
-                            )
+                            predictions = _predict_per_approach(api_url, right, right_lanes_by_dir)
                         try:
                             decision = policy_obj.decide(
                                 tls_id=right_id,
@@ -587,16 +585,12 @@ def iter_paired(
                     if api_available:
                         features = _observe_features(right, right_lanes)
                         predicted = _call_predict(api_url, features)
-                        if _naive_extend_if_high_flow(
-                            right, right_id, right_lanes, predicted
-                        ):
+                        if _naive_extend_if_high_flow(right, right_id, right_lanes, predicted):
                             extensions += 1
 
             queue_pct = 0.0
             if cum_queue_baseline > 0:
-                queue_pct = (
-                    (cum_queue_baseline - cum_queue_smart) / cum_queue_baseline * 100.0
-                )
+                queue_pct = (cum_queue_baseline - cum_queue_smart) / cum_queue_baseline * 100.0
 
             yield {
                 "step": step,

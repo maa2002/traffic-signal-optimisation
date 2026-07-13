@@ -2,6 +2,7 @@
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -20,7 +21,7 @@ class TestMakeSlidingWindows:
         f = np.arange(60).reshape(20, 3).astype(np.float32)
         t = np.arange(20).astype(np.float32)
         x, y = make_sliding_windows(f, t, sequence_length=5, horizon=2)
-        assert x.shape == (14, 5, 3)   # 20 - 5 - 2 + 1
+        assert x.shape == (14, 5, 3)  # 20 - 5 - 2 + 1
         assert y.shape == (14,)
 
     def test_horizon_alignment(self) -> None:
@@ -93,9 +94,7 @@ class TestDataframeToSequences:
             },
             index=idx,
         )
-        x, y, feats = dataframe_to_sequences(
-            df, target_column="flow", sequence_length=6, horizon=2
-        )
+        x, y, feats = dataframe_to_sequences(df, target_column="flow", sequence_length=6, horizon=2)
         assert x.shape == (43, 6, 2)  # 50 - 6 - 2 + 1; features = speed, occupancy
         assert y.shape == (43,)
         assert feats == ["speed", "occupancy"]

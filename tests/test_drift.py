@@ -6,6 +6,7 @@ drift on ``speed`` but not on the unshifted columns.
 
 Sprint 2 — TT-34.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -153,21 +154,15 @@ class TestThreshold:
     def test_strict_threshold_flags_more_features(
         self, reference: pd.DataFrame, current_speed_drift: pd.DataFrame
     ) -> None:
-        strict = detect_drift(
-            reference, current_speed_drift, threshold=0.5, generate_report=False
-        )
-        lax = detect_drift(
-            reference, current_speed_drift, threshold=1e-10, generate_report=False
-        )
+        strict = detect_drift(reference, current_speed_drift, threshold=0.5, generate_report=False)
+        lax = detect_drift(reference, current_speed_drift, threshold=1e-10, generate_report=False)
         assert len(strict.drifted_features) >= len(lax.drifted_features)
 
     def test_threshold_propagated_to_feature_result(
         self, reference: pd.DataFrame, current_no_drift: pd.DataFrame
     ) -> None:
         custom = 0.01
-        result = detect_drift(
-            reference, current_no_drift, threshold=custom, generate_report=False
-        )
+        result = detect_drift(reference, current_no_drift, threshold=custom, generate_report=False)
         for fd in result.per_feature.values():
             assert fd.threshold == custom
 

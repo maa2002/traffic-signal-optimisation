@@ -70,9 +70,9 @@ function ProblemStory() {
                 What we built
               </div>
               <p className="mt-3 text-lg leading-relaxed text-zinc-300">
-                A production ML pipeline that ingests sensor data, forecasts congestion 15
-                minutes ahead with XGBoost, and closes the loop into an adaptive SUMO signal
-                controller.
+                A prototype ML pipeline that ingests sensor data, forecasts congestion 15
+                minutes ahead with XGBoost, and can expose predictions to selected SUMO signal
+                policies.
               </p>
             </div>
           </motion.div>
@@ -120,7 +120,7 @@ function ProblemTech() {
               Adaptive control <span className="text-zinc-500">meets</span> 15-minute forecasts.
             </>
           }
-          subtitle="The thesis: per-approach predictions, fed into a classical signal-control policy at a sub-cycle decision tick, should beat fixed-timing plans on asymmetric demand. We test it on PeMS-derived flows in SUMO."
+          subtitle="The thesis: per-approach predictions, fed into a classical signal-control policy at a sub-cycle decision tick, may improve on fixed timing under asymmetric demand. The current SUMO scenario uses configured synthetic flows."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
@@ -138,7 +138,7 @@ function ProblemTech() {
               <span className="text-zinc-500">H1.</span> A controller that allocates green
               time proportional to <em>predicted</em> per-approach flow (15-min horizon)
               reduces mean queue length vs fixed-time signal plans under asymmetric demand,
-              measured on SUMO microsimulation seeded from PeMS-derived demand profiles.
+              measured on SUMO microsimulation with configured synthetic demand profiles.
             </p>
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
               Falsifiable: a 1-hour rush-hour scenario with N–S dominant demand should show
@@ -157,14 +157,14 @@ function ProblemTech() {
               Honest finding
             </div>
             <p className="mt-4 text-lg leading-relaxed text-zinc-200">
-              On the actual symmetric rush-hour scenario we shipped, MaxPressure and
-              Predictive-MaxPressure tie with fixed-timing within noise. The naive
-              &ldquo;extend green when total predicted flow &gt; 100&rdquo; heuristic wins by
-              ~8.4 % on mean queue.
+              On the single synthetic symmetric rush-hour scenario we shipped, MaxPressure and
+              Predictive-MaxPressure recorded mean queues close to fixed timing. The naive
+              &ldquo;extend green when total predicted flow &gt; 100&rdquo; heuristic recorded an
+              8.4 % lower mean queue for seed 42.
             </p>
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
-              Why: symmetric demand kills the pressure differential. The smart policies pay
-              off on asymmetric scenarios — that&apos;s the next iteration.
+              Why: symmetric demand kills the pressure differential. Whether the smart policies
+              improve asymmetric scenarios still requires multi-seed validation.
             </p>
           </motion.div>
         </div>

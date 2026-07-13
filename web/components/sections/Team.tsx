@@ -22,9 +22,9 @@ const MEMBERS = [
     name: "Muhammad Abdullah Aamir",
     role: "MLOps & Infrastructure Lead",
     bullets: [
-      "FastAPI service + Docker prod compose",
-      "Locust load harness + monitoring runbook",
-      "WebSocket streaming for live demo",
+      "CI, Docker + production Compose",
+      "Locust load testing + monitoring operations",
+      "SUMO integration + /ws/sim backend",
     ],
     initials: "MA",
   },
@@ -32,9 +32,9 @@ const MEMBERS = [
     name: "Rithviknath Gali",
     role: "Integration & Monitoring Lead",
     bullets: [
-      "End-to-end test suite + CI gates",
-      "OpenAPI spec + API documentation",
-      "Sprint 3 scrum master",
+      "FastAPI prediction service + Pydantic",
+      "Evidently, E2E tests + API documentation",
+      "Streamlit dashboard + Sprint 3 scrum master",
     ],
     initials: "RG",
   },
@@ -112,13 +112,13 @@ function TeamStory() {
               </div>
             </div>
             <a
-              href="https://github.com/Marinto-Richee/tupletrouble-traffic"
+              href="https://github.com/maa2002/traffic-signal-optimisation"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-medium text-zinc-100 transition-all hover:border-lime-400/30 hover:bg-white/10"
             >
               <Github className="size-4" />
-              <span>tupletrouble-traffic on GitHub</span>
+              <span>traffic-signal-optimisation on GitHub</span>
             </a>
           </div>
         </motion.div>
@@ -138,10 +138,10 @@ const SPRINTS = [
     goal: "Foundations",
     tickets: 9,
     shipped: [
-      "PeMS D7 ingestion + DVC remote",
-      "Feature engineering (40 cols)",
-      "XGBoost baseline, MAE 31.2",
-      "MLflow + ClearML wired",
+      "PeMS D7 ingestion + feature pipeline",
+      "Feature-engineering pipeline",
+      "XGBoost baseline training pipeline",
+      "ClearML experiment hooks",
       "GitHub Actions CI scaffold",
       "EDA notebook + .ruff config",
     ],
@@ -153,7 +153,7 @@ const SPRINTS = [
     goal: "Production stack",
     tickets: 6,
     shipped: [
-      "LSTM model + 12-trial ClearML sweep",
+      "LSTM model + sweep runner",
       "FastAPI service + Pydantic v2 schemas",
       "Multi-stage Docker image",
       "Evidently AI drift detection",
@@ -170,9 +170,9 @@ const SPRINTS = [
     shipped: [
       "docker-compose.prod.yml + healthchecks",
       "Locust load harness",
-      "End-to-end pytest in CI (118 tests on main)",
+      "End-to-end pytest in CI (118 tests at sprint close)",
       "SUMO scenario + TraCI control loop",
-      "6 adaptive signal policies (TT-70, TT-74)",
+      "6 signal-control modes (TT-70, TT-74)",
       "/ws/sim WebSocket streaming",
       "Custom Next.js narrative site (replaced Streamlit)",
     ],
@@ -187,7 +187,7 @@ function TeamTech() {
         <SectionHeader
           eyebrow="Sprint cadence"
           title="Three sprints. 36 tickets. One repo."
-          subtitle="Every commit is attributed to its owner via per-commit env-var override (no global git-config dance). The Jira board mirrors the commit log."
+          subtitle="Ticket references and the retrospective preserve the sprint history; all original team members remain credited."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -242,7 +242,7 @@ function TeamTech() {
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/Marinto-Richee/tupletrouble-traffic"
+                href="https://github.com/maa2002/traffic-signal-optimisation"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-100 transition-all hover:border-lime-400/30"
@@ -263,7 +263,7 @@ function TeamTech() {
         </motion.div>
 
         <div className="mt-12 grid gap-3 sm:grid-cols-3">
-          <KV label="Repo" value="tupletrouble-traffic" />
+          <KV label="Repo" value="traffic-signal-optimisation" />
           <KV label="Default branch" value="main" />
           <KV label="License" value="MIT" />
           <KV label="Subject" value="UTS 42174 AI Studio" />
@@ -272,7 +272,7 @@ function TeamTech() {
         </div>
 
         <div className="mt-16 border-t border-white/5 pt-8 text-center text-xs text-zinc-600">
-          © 2026 Tuple Trouble · sprint3-final tag · CI green on main
+          © 2026 Tuple Trouble · portfolio copy · CI configured for main
         </div>
       </Container>
     </section>

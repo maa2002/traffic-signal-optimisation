@@ -167,9 +167,7 @@ class PredictiveMaxPressurePolicy:
         filtered_predictions = self._filter_predictions(predictions)
 
         pressures = {
-            phase: self._pressure(
-                phase, predictions=filtered_predictions, queues=queues
-            )
+            phase: self._pressure(phase, predictions=filtered_predictions, queues=queues)
             for phase in _PHASE_APPROACHES
         }
         best_phase = max(pressures, key=lambda p: pressures[p])
@@ -201,10 +199,7 @@ class PredictiveMaxPressurePolicy:
         """Zero out predictions below the noise floor."""
         if not predictions:
             return {}
-        return {
-            a: (v if v >= self.prediction_floor else 0.0)
-            for a, v in predictions.items()
-        }
+        return {a: (v if v >= self.prediction_floor else 0.0) for a, v in predictions.items()}
 
     def _pressure(
         self,

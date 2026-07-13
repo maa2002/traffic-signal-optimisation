@@ -6,6 +6,7 @@ and ClearML experiment logging.  Invoked via ``make train`` or
 
 Sprint 1 implementation.
 """
+
 from __future__ import annotations
 
 import sys

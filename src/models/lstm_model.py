@@ -6,6 +6,7 @@ one ``FORECAST_HORIZON`` ahead.
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np

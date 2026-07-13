@@ -442,9 +442,7 @@ def _render_pane(
 ) -> None:
     """Clone the cached base figure, overlay vehicles + signals, render in-place."""
     fig = _sim_viz.clone_base(base_fig)
-    vehicles = (
-        vehicles_override if vehicles_override is not None else snapshot_side["vehicles"]
-    )
+    vehicles = vehicles_override if vehicles_override is not None else snapshot_side["vehicles"]
     _sim_viz.draw_vehicles(fig, vehicles)
     _sim_viz.draw_signal(
         fig,
@@ -654,9 +652,7 @@ def _run_live_simulation(
                 )
                 spark.update_xaxes(gridcolor="#262626")
                 spark.update_yaxes(gridcolor="#262626")
-                spark_holder.plotly_chart(
-                    spark, use_container_width=True, key=f"spark_{step}"
-                )
+                spark_holder.plotly_chart(spark, use_container_width=True, key=f"spark_{step}")
 
             prev_snap = snap
     except StopIteration:
@@ -739,9 +735,7 @@ def _tab_signal_control(api_url: str) -> None:
                 st.error("``scripts/run_simulation.py`` is not on disk yet.")
             else:
                 with st.spinner(f"Running SUMO comparison against {api_url} ..."):
-                    rc, stdout, stderr = _run_simulation_subprocess(
-                        api_url, int(legacy_duration_s)
-                    )
+                    rc, stdout, stderr = _run_simulation_subprocess(api_url, int(legacy_duration_s))
                 if rc == 0:
                     st.success("Static run finished.")
                 else:

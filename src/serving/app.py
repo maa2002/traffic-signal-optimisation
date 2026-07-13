@@ -8,6 +8,7 @@ via ``override_model_bundle`` without spinning ClearML up in CI.
 Sprint 1: placeholder endpoints scaffolded.
 Sprint 2: real model loading + inference (TT-35).
 """
+
 from __future__ import annotations
 
 import asyncio

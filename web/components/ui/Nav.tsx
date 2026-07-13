@@ -136,7 +136,7 @@ export function Nav() {
             </motion.a>
           )}
           <a
-            href="https://github.com/Marinto-Richee/tupletrouble-traffic"
+            href="https://github.com/maa2002/traffic-signal-optimisation"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"

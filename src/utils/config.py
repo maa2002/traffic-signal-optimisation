@@ -3,6 +3,7 @@
 All magic numbers, paths, and hyperparameters live here.
 No hardcoded values anywhere else in the codebase.
 """
+
 import os
 from pathlib import Path
 
@@ -39,7 +40,7 @@ SEQUENCE_LENGTH = 12  # 1 hour lookback (12 x 5-min intervals)
 FORECAST_HORIZON = 3  # 15 min ahead (3 x 5-min intervals)
 
 # Rush hour windows (inclusive start, exclusive end — hour-of-day integers)
-RUSH_HOUR_MORNING = (7, 9)    # 07:00–09:00
+RUSH_HOUR_MORNING = (7, 9)  # 07:00–09:00
 RUSH_HOUR_EVENING = (16, 19)  # 16:00–19:00
 
 # Model — XGBoost (Sprint 1)

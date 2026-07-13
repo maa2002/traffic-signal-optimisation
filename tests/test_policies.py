@@ -282,9 +282,7 @@ def test_predictive_max_pressure_alpha_one_matches_pure_max_pressure() -> None:
 
 def test_predictive_max_pressure_prediction_floor_filters_noise() -> None:
     """Predictions below the floor must not trigger a switch on their own."""
-    policy = PredictiveMaxPressurePolicy(
-        alpha=0.0, min_green_s=5.0, prediction_floor=10.0
-    )
+    policy = PredictiveMaxPressurePolicy(alpha=0.0, min_green_s=5.0, prediction_floor=10.0)
     decision = policy.decide(
         **_state(
             current_phase=0,

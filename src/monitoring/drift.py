@@ -9,6 +9,7 @@ uploaded to ClearML.
 
 Sprint 2 — TT-34.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -125,9 +126,7 @@ def _generate_evidently_report(
         return None
 
     try:
-        report = Report(
-            metrics=[DataDriftPreset(stattest="ks", stattest_threshold=threshold)]
-        )
+        report = Report(metrics=[DataDriftPreset(stattest="ks", stattest_threshold=threshold)])
         report.run(reference_data=reference, current_data=current)
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report.save_html(str(report_path))

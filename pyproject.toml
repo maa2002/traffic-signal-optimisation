@@ -8,9 +8,10 @@ version = "0.3.0"
 description = "AI-driven urban traffic congestion prediction & signal optimisation"
 authors = [
     { name = "Marinto Richee James" },
-    { name = "Muhammad Aamir" },
+    { name = "Muhammad Abdullah Aamir" },
     { name = "Rithviknath Gali" },
 ]
+maintainers = [{ name = "Muhammad Abdullah Aamir" }]
 requires-python = ">=3.11"
 readme = "README.md"
 license = { text = "MIT" }
@@ -21,6 +22,9 @@ dependencies = [
     "scikit-learn>=1.4",
     "loguru>=0.7",
 ]
+
+[project.urls]
+Repository = "https://github.com/maa2002/traffic-signal-optimisation"
 
 # Split for Docker image size: .[api] is the serving runtime (~500MB target),
 # .[ml] adds training deps (torch/clearml/evidently), .[dev] = everything + test tools.
@@ -88,3 +92,6 @@ known-first-party = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
+markers = [
+    "slow: tests that require external simulation tooling or a longer runtime",
+]

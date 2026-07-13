@@ -61,9 +61,7 @@ class ProportionalPolicy:
         if min_green_s <= 0:
             raise ValueError(f"min_green_s must be > 0; got {min_green_s}")
         if max_green_s < min_green_s:
-            raise ValueError(
-                f"max_green_s ({max_green_s}) must be >= min_green_s ({min_green_s})"
-            )
+            raise ValueError(f"max_green_s ({max_green_s}) must be >= min_green_s ({min_green_s})")
         n_phases = len(_PHASE_APPROACHES)
         if n_phases * min_green_s > cycle_length_s:
             raise ValueError(

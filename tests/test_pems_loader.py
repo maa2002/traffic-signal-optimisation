@@ -5,6 +5,7 @@ PEMS04 archive.
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -24,9 +25,9 @@ def _fake_pems_array(t: int = 10, n: int = 3) -> np.ndarray:
     rng = np.random.default_rng(seed=0)
     arr = np.stack(
         [
-            rng.uniform(0, 400, size=(t, n)),       # flow
-            rng.uniform(0, 0.3, size=(t, n)),       # occupancy
-            rng.uniform(20, 80, size=(t, n)),       # speed
+            rng.uniform(0, 400, size=(t, n)),  # flow
+            rng.uniform(0, 0.3, size=(t, n)),  # occupancy
+            rng.uniform(20, 80, size=(t, n)),  # speed
         ],
         axis=-1,
     )
@@ -104,20 +105,24 @@ class TestLoadD7Parquet:
         timestamps = pd.date_range("2024-01-01", periods=n_rows, freq="5min")
         frames = []
         for sid in stations:
-            frames.append(pd.DataFrame({
-                "timestamp": timestamps,
-                "station_id": sid,
-                "district": 7,
-                "freeway": 5,
-                "direction": "N",
-                "lane_type": "ML",
-                "station_length": 1.0,
-                "samples": 20,
-                "pct_observed": 100.0 if sid == stations[0] else 80.0,
-                "flow": rng.uniform(10, 500, n_rows).astype("float32"),
-                "occupancy": rng.uniform(0, 0.5, n_rows).astype("float32"),
-                "speed": rng.uniform(20, 75, n_rows).astype("float32"),
-            }))
+            frames.append(
+                pd.DataFrame(
+                    {
+                        "timestamp": timestamps,
+                        "station_id": sid,
+                        "district": 7,
+                        "freeway": 5,
+                        "direction": "N",
+                        "lane_type": "ML",
+                        "station_length": 1.0,
+                        "samples": 20,
+                        "pct_observed": 100.0 if sid == stations[0] else 80.0,
+                        "flow": rng.uniform(10, 500, n_rows).astype("float32"),
+                        "occupancy": rng.uniform(0, 0.5, n_rows).astype("float32"),
+                        "speed": rng.uniform(20, 75, n_rows).astype("float32"),
+                    }
+                )
+            )
         df = pd.concat(frames, ignore_index=True)
         path = tmp_path / "pems_d7_station_5min_202401_202401.parquet"
         df.to_parquet(path, index=False)

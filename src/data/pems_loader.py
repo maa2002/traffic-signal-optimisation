@@ -13,6 +13,7 @@ Two upstream sources are supported:
 
 Sprint 2 implementation.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -45,8 +46,7 @@ def load_pems04_array(path=None) -> np.ndarray:
     path = Path(path) if path is not None else DATA_RAW_DIR / "PEMS04.npz"
     if not path.exists():
         raise FileNotFoundError(
-            f"PEMS04.npz not found at {path}. "
-            f"Download it from {PEMS04_URL} into {DATA_RAW_DIR}/."
+            f"PEMS04.npz not found at {path}. Download it from {PEMS04_URL} into {DATA_RAW_DIR}/."
         )
     with np.load(path) as handle:
         arr = handle["data"]
@@ -176,8 +176,9 @@ def load_d7_parquet(
 
     path = Path(path)
     df = pd.read_parquet(path)
-    logger.info("Loaded D7 parquet {}: {} rows, {} stations", path, len(df),
-                df["station_id"].nunique())
+    logger.info(
+        "Loaded D7 parquet {}: {} rows, {} stations", path, len(df), df["station_id"].nunique()
+    )
 
     if station_id is not None:
         df = df[df["station_id"] == station_id]
@@ -203,8 +204,9 @@ def load_d7_parquet(
     df[["flow", "speed", "occupancy"]] = df[["flow", "speed", "occupancy"]].interpolate(
         method="time", limit_direction="both"
     )
-    logger.info("D7 post-filter: {} rows, filled {} NaN cells across 3 channels",
-                n_before, int(before_fill))
+    logger.info(
+        "D7 post-filter: {} rows, filled {} NaN cells across 3 channels", n_before, int(before_fill)
+    )
 
     # Clamp back into valid ranges after interpolation
     df["occupancy"] = df["occupancy"].clip(lower=0.0, upper=1.0)

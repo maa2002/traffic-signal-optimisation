@@ -5,6 +5,7 @@ still exercises the protocol, serialisation, and disconnect cleanup paths.
 The handshake test runs unconditionally; the others use a fake ``iter_paired``
 that yields deterministic state dicts in the same shape as the real one.
 """
+
 from __future__ import annotations
 
 import time
@@ -196,9 +197,7 @@ def test_ws_invalid_action_closes(client: TestClient) -> None:
         "Sprint 3 smoke checklist."
     )
 )
-def test_ws_disconnect_cleanup(
-    client: TestClient, fake_iter_paired: dict[str, _FakeIter]
-) -> None:
+def test_ws_disconnect_cleanup(client: TestClient, fake_iter_paired: dict[str, _FakeIter]) -> None:
     """Client-initiated close mid-stream must not raise and must close TraCI."""
     with client.websocket_connect("/ws/sim") as ws:
         assert ws.receive_json()["type"] == "ready"

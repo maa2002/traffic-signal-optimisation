@@ -436,8 +436,7 @@ def run_predict_driven(
                     predictions = _predict_all_approaches(api, approaches)
                 queues = {ap.direction: _sum_halting(ap.lanes) for ap in approaches}
                 flows = {
-                    ap.direction: _observe_approach_features(ap.lanes)["flow"]
-                    for ap in approaches
+                    ap.direction: _observe_approach_features(ap.lanes)["flow"] for ap in approaches
                 }
 
                 try:

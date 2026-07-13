@@ -1,4 +1,4 @@
-.PHONY: setup train serve test lint lint-fix format clean docker-build docker-up docker-down docker-logs docker-health dashboard docs-api loadtest simulate simulate-all
+.PHONY: setup train serve test lint lint-fix format format-check clean docker-build docker-up docker-down docker-logs docker-health dashboard docs-api loadtest simulate simulate-all
 
 VENV := .venv
 # Cross-platform venv layout: POSIX (.venv/bin) vs Windows (.venv/Scripts).
@@ -11,6 +11,7 @@ EXE :=
 endif
 PYTHON := $(VENV_BIN)/python$(EXE)
 PIP := $(VENV_BIN)/pip$(EXE)
+PYTHON_PATHS := src/ tests/ simulation/ dashboards/ scripts/
 
 ## setup: Create venv, install all deps, init pre-commit and DVC
 setup:
@@ -35,15 +36,19 @@ test:
 
 ## lint: Check source code with ruff
 lint:
-	$(VENV_BIN)/ruff check src/ tests/
+	$(VENV_BIN)/ruff check $(PYTHON_PATHS)
 
 ## lint-fix: Auto-fix ruff lint errors
 lint-fix:
-	$(VENV_BIN)/ruff check --fix src/ tests/
+	$(VENV_BIN)/ruff check --fix $(PYTHON_PATHS)
 
 ## format: Auto-format source code with ruff
 format:
-	$(VENV_BIN)/ruff format src/ tests/
+	$(VENV_BIN)/ruff format $(PYTHON_PATHS)
+
+## format-check: Verify formatting without changing files
+format-check:
+	$(VENV_BIN)/ruff format --check $(PYTHON_PATHS)
 
 ## docker-build: Build the API Docker image
 docker-build:

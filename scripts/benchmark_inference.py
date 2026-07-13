@@ -54,7 +54,7 @@ def _bench_callable(fn, n_warmup: int = 3, n_iters: int = 20) -> dict[str, float
     }
 
 
-def _bench_xgb(x_table: "object", n_rows: int) -> dict | None:
+def _bench_xgb(x_table: object, n_rows: int) -> dict | None:
     model_path = MODELS_DIR / "xgboost_baseline.ubj"
     if not model_path.exists():
         logger.warning("XGBoost artefact not found at {} — skipping XGB bench.", model_path)
@@ -125,7 +125,7 @@ def _bench_lstm(x_seqs: np.ndarray, n_rows: int) -> dict | None:
     }
 
 
-def _build_eval_data() -> tuple["object", np.ndarray, list[str]]:
+def _build_eval_data() -> tuple[object, np.ndarray, list[str]]:
     """Return (xgb-style flat feature DataFrame for test, scaled LSTM
     sequences for test, feature columns).
     """

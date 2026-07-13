@@ -6,12 +6,14 @@ PeMS sensor readings with a realistic rush-hour traffic pattern.
 Usage:
     python scripts/generate_sample_data.py
 """
+
 from __future__ import annotations
+
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from loguru import logger
-from pathlib import Path
 
 
 def main() -> None:

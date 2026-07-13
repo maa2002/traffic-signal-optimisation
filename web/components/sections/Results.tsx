@@ -37,21 +37,27 @@ export function Results() {
               </>
             ) : (
               <>
-                Production results. <span className="text-zinc-500">Honestly.</span>
+                Prototype results. <span className="text-zinc-500">With caveats.</span>
               </>
             )
           }
           subtitle={
             isTech
-              ? "Six controllers on the same 1-hour rush-hour SUMO scenario. Same vehicle seeds, same demand, only the signal policy differs. The naive heuristic outperforms the principled ones — and the reason is interesting."
-              : "What actually shipped, what works, and what got beaten by the dumbest heuristic in the bag."
+              ? "Five controllers shown on one synthetic 1-hour rush-hour SUMO scenario. Same seed, same demand, only the signal policy differs; broader validation remains future work."
+              : "What shipped, what the single synthetic scenario showed, and where further validation is still required."
           }
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-3">
-          <StatTile label="Test MAE" value={29.17} decimals={2} tone="accent" caption="Holdout split. MAE on flow (veh / 5 min)." />
-          <StatTile label="Tests passing" value={118} tone="info" caption="Lint + unit + e2e + docker-build, on every push to main." />
-          <StatTile label="Queue reduction" value={8.4} decimals={1} suffix=" %" tone="accent" caption="Naive prediction-driven policy vs fixed-time on rush hour." />
+          <StatTile
+            label="Synthetic MAE"
+            value={29.17}
+            decimals={2}
+            tone="accent"
+            caption="Generated 5,000-row series; chronological test split, not a real-D7 benchmark."
+          />
+          <StatTile label="Tests passing" value={139} tone="info" caption="139 pass, 2 skipped (141 collected); Ruff and pytest run in CI." />
+          <StatTile label="Queue reduction" value={8.4} decimals={1} suffix=" %" tone="accent" caption="Single synthetic one-hour run, seed 42; not a field-impact estimate." />
         </div>
 
         <motion.div
@@ -67,11 +73,11 @@ export function Results() {
                 1-hour rush-hour scenario · seed 42
               </div>
               <div className="mt-1 text-lg text-zinc-200">
-                Six policies, identical demand, identical seeds
+                Five policies shown, identical demand and seed
               </div>
             </div>
             <div className="hidden text-xs text-zinc-500 md:block">
-              From <code className="font-mono text-zinc-300">reports/simulation/summary.json</code>
+              Illustrative synthetic seed-42 snapshot
             </div>
           </div>
 
@@ -119,10 +125,10 @@ export function Results() {
           </div>
 
           <div className="border-t border-white/5 px-7 py-4 text-xs text-zinc-500">
-            Honest finding: on a symmetric rush-hour demand the principled controllers tie with
-            fixed-time. The naive &ldquo;extend green when total predicted flow is high&rdquo; heuristic wins
-            outright. Asymmetric demand is where the smart policies pay off — that&apos;s the next
-            scenario to ship.
+            One synthetic SUMO scenario (seed 42), not validated across seeds and not a field
+            measurement. Here the principled controllers tie with fixed-time and the naive
+            &ldquo;extend green when total predicted flow is high&rdquo; heuristic records the lowest queue.
+            Whether adaptive policies generalise to asymmetric demand requires multi-seed validation.
           </div>
         </motion.div>
 
