@@ -16,29 +16,6 @@ then evaluates adaptive traffic-signal control in a SUMO microsimulation.
 
 ![Project hero](docs/img/project-hero.png)
 
-## Muhammad Aamir's Contribution
-
-My work focused on MLOps, infrastructure, and simulation/service integration:
-
-- created the GitHub Actions CI scaffold, Makefile tooling, Ruff/pre-commit
-  workflow, Docker build and health integration, and degraded-mode API check;
-- built the multi-stage API image, development Compose stack, and production
-  Compose configuration with health checks and restart/resource policies;
-- implemented the Locust load-test harness and report template (TT-58);
-- implemented scheduled drift snapshots and the monitoring operations runbook
-  (TT-59);
-- built the SUMO scenario generator and simulation extras (TT-67), then
-  integrated per-approach pluggable policies and four-way comparison output
-  (TT-71); and
-- implemented the backend WebSocket simulation bridge, `/ws/sim` endpoint and
-  CORS wiring, tests, and smoke client (TT-75).
-
-Model development, adaptive-policy algorithms, the core FastAPI prediction
-service, front ends, and final integration were collaborative or led by the
-teammates credited below. The
-[contribution record](docs/retrospective.md#individual-contributions) records
-the detailed contribution breakdown.
-
 ## Overview
 
 The Tuple Trouble team built a pipeline that turns traffic-sensor data into live
@@ -213,17 +190,6 @@ tests/          Unit, integration, API, simulation, and WebSocket tests
 docs/           API, monitoring, model comparison, and simulation notes
 docker/         Production API image and bundled baseline model
 ```
-
-## Team and Attribution
-
-| Contributor | Primary areas |
-| --- | --- |
-| Marinto Richee James | PeMS/data engineering, XGBoost and LSTM training, ClearML, adaptive-policy algorithms, and model hardening |
-| Muhammad Abdullah Aamir | CI/tooling, Docker and production Compose, load testing, monitoring operations, SUMO integration, and backend WebSocket streaming |
-| Rithviknath Gali | Core FastAPI/Pydantic service, Evidently integration, end-to-end testing, Streamlit/API documentation, and Sprint 3 coordination |
-
-The repository's package metadata and copyright notice
-intentionally continue to credit all three contributors.
 
 ## License
 
